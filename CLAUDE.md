@@ -7,7 +7,7 @@
 - 静的HTML。ビルドなし。`main` に push すると Vercel が本番に反映する
 - `assets/data.js` 料金データ。腐る値はここだけ。更新したら `checkedAt` も更新する
 - `assets/calc.js` 計算ロジックはここだけ。`npm test` で検証
-- `assets/app.js` 画面描画と GA4 イベント（calc_change / clinic_click）
+- `assets/app.js` 画面描画と GA4（G-X55QY3YPB7）イベント（calc_change / clinic_click）
 - プレビューは `~/.claude/launch.json` の "pill-navi"（ポート8722）
 
 ## 守ること

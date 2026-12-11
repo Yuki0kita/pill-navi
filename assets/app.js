@@ -5,6 +5,7 @@
   const C = window.PillCalc;
   const yen = (n) => n.toLocaleString('ja-JP') + '円';
   const INTERVAL_LABEL = { 1: '毎月', 3: '3ヶ月ごと', 6: '6ヶ月ごと', 12: '12ヶ月ごと' };
+  const SHIP_LABEL = (r) => (r.plan.shipIncluded ? '送料込み' : r.shipCost ? '送料' + yen(r.shipCost) : '送料無料');
 
   const form = document.getElementById('calc');
   const list = document.getElementById('rows');
@@ -50,7 +51,7 @@
 
     const parts = [
       el('span', { text: '薬代' + yen(r.drugCost) }),
-      el('span', { text: r.shipCost ? '送料' + yen(r.shipCost) : '送料なし' }),
+      el('span', { text: SHIP_LABEL(r) }),
     ];
     if (c.firstFee) parts.push(el('span', { text: '初回の診察料' + yen(c.firstFee) }));
     parts.push(el('span', { text: c.consult + '診察' }));
@@ -61,9 +62,7 @@
     const note = el('p', { class: 'row-detail', text: terms.join('。') + '。' });
 
     const cta = el('div', { class: 'row-cta' }, [linkFor(c)]);
-    const li = el('li', { class: 'row' }, [name, price, detail, note, cta]);
-    if (c.affiliatePixel) li.appendChild(el('img', { src: c.affiliatePixel, width: '1', height: '1', alt: '', style: 'position:absolute' }));
-    return li;
+    return el('li', { class: 'row' }, [name, price, detail, note, cta]);
   }
 
   function current() {
@@ -75,7 +74,7 @@
     const { interval, drug } = current();
     const { rows, missing } = C.rank(DATA, interval, drug);
     list.replaceChildren(...rows.map(renderRow));
-    caption.textContent = INTERVAL_LABEL[interval] + 'に受け取る場合';
+    caption.textContent = INTERVAL_LABEL[interval] + 'の受け取り';
     missingEl.textContent = missing.length
       ? INTERVAL_LABEL[interval] + 'のプランがないクリニック ' + missing.map((c) => c.name).join(' ')
       : '';
@@ -115,6 +114,14 @@
     track('clinic_click', { clinic: a.dataset.clinic, is_ad: a.dataset.ad, interval, drug });
   });
 
+  function renderPixels() {
+    for (const c of DATA.clinics) {
+      if (!c.affiliatePixel) continue;
+      document.body.appendChild(el('img', { src: c.affiliatePixel, width: '1', height: '1', alt: '', class: 'pixel' }));
+    }
+  }
+
+  renderPixels();
   renderStale();
   renderSources();
   render();

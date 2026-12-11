@@ -120,3 +120,4 @@ a { color: var(--pink-strong); }
   .row-price { text-align: left; }
   .row-cta .btn { width: 100%; }
 }
+.pixel { position: absolute; width: 1px; height: 1px; overflow: hidden; }
