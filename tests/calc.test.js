@@ -57,6 +57,7 @@ test('全プランの金額が正の整数でシート数が受け取り間隔�
   for (const c of DATA.clinics) {
     for (const drug of ['generic', 'brand']) {
       const table = c.plans[drug] === 'same' ? c.plans.generic : c.plans[drug];
+      if (!table) continue;
       for (const [interval, p] of Object.entries(table)) {
         assert.ok(Number.isInteger(p.price) && p.price > 0, `${c.id} ${drug} ${interval}`);
         assert.ok(p.ship === 0 || p.ship === 550, `${c.id} ship`);
@@ -73,4 +74,10 @@ test('確認日から45日を超えたら古いと判定する（境界値）', 
   assert.equal(C.isStale(base, at('12-11')), false);
   assert.equal(C.isStale(base, new Date('2027-01-25T12:00:00+09:00')), false);
   assert.equal(C.isStale(base, new Date('2027-01-26T12:00:00+09:00')), true);
+});
+
+test('先発品の料金が公式にないクリニックは先発品の順位から外す', () => {
+  const { rows, missing } = C.rank(DATA, 1, 'brand');
+  assert.ok(missing.some((c) => c.id === 'lunaluna'));
+  assert.ok(!rows.some((r) => r.clinic.id === 'lunaluna'));
 });

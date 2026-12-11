@@ -98,6 +98,37 @@
         sources: ['https://smaluna.com/menu/low-pill/price/', 'https://smaluna.com/menu/low-pill/'],
       },
       {
+        id: 'neumee',
+        name: 'neumee',
+        url: 'https://neumee.clinic/pill/low-dose/',
+        consult: 'ビデオ',
+        firstFee: 0,
+        lock: '定期便のみ。停止は問い合わせフォームから',
+        plans: {
+          generic: {
+            3: { price: 8100, sheets: 3, ship: 0, note: '初めての人は初回5,400円のキャンペーンあり' },
+            6: { price: 15900, sheets: 6, ship: 0, note: '初めての人は初回13,250円のキャンペーンあり' },
+            12: { price: 31000, sheets: 12, ship: 0, note: '1シート1,760円は初回だけ。2回目以降は約2,583円' },
+          },
+          brand: 'same',
+        },
+        sources: ['https://neumee.clinic/price/', 'https://neumee.clinic/pill/low-dose/'],
+      },
+      {
+        id: 'lunaluna',
+        name: 'ルナルナ おくすり便',
+        url: 'https://okusuri.lnln.jp/s/plan_pill/',
+        consult: 'チャットかビデオ',
+        firstFee: 1500,
+        lock: '縛りなし。次回決済の前日まで解約できる',
+        plans: {
+          generic: {
+            1: { price: 3298, sheets: 1, ship: 0, note: '送料込みの最低価格。薬によって高くなる' },
+          },
+        },
+        sources: ['https://okusuri.lnln.jp/s/plan_pill/', 'https://okusuri.lnln.jp/'],
+      },
+      {
         id: 'mederi',
         name: 'メデリピル',
         url: 'https://mederi.jp/pills/lowdosepills/',
