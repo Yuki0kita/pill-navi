@@ -123,7 +123,7 @@
         lock: '縛りなし。次回決済の前日まで解約できる',
         plans: {
           generic: {
-            1: { price: 3298, sheets: 1, ship: 0, note: '送料込みの最低価格。薬によって高くなる' },
+            1: { price: 3298, sheets: 1, ship: 0, shipIncluded: true, note: '送料込みの最低価格。薬によって高くなる' },
           },
         },
         sources: ['https://okusuri.lnln.jp/s/plan_pill/', 'https://okusuri.lnln.jp/'],
